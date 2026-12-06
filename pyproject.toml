@@ -1,0 +1,19 @@
+[project]
+name = "household-voter-turnout"
+version = "0.1.0"
+description = "An econometrics study of household turnout in the Michigan mailing experiment."
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scipy==1.18.1",
+    "statsmodels==0.15.0",
+]
+
+[dependency-groups]
+dev = ["jupyterlab>=4,<5"]
+
+[tool.uv]
+package = false
