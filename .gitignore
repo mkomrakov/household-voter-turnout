@@ -5,3 +5,4 @@ __pycache__/
 .matplotlib/
 data/raw/
 Theory/
+.idea/

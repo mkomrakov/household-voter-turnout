@@ -28,7 +28,7 @@ $$Y_h = \alpha_{b(h)} + \tau D_h + \varepsilon_h$$
 
 Here $Y_h$ is the household outcome, $D_h$ is 1 for Neighbors and 0 for Self, and $\alpha_{b(h)}$ is a separate intercept for each randomization block. The test is two-sided, with $H_0: \tau = 0$. Multiplying $\hat\tau$ by 100 gives the effect in percentage points.
 
-The script subtracts each variable's block mean. This gives the same OLS estimate as including block indicators. The coefficient is a weighted average of within-block differences. Each block's weight is proportional to $n_{\mathrm{Neighbors},b} n_{\mathrm{Self},b}/n_b$. For blocks of the same size, a more even split between letters gives a block more weight.
+The notebook subtracts each variable's block mean. This gives the same OLS estimate as including block indicators. The coefficient is a weighted average of within-block differences. Each block's weight is proportional to $n_{\mathrm{Neighbors},b} n_{\mathrm{Self},b}/n_b$. For blocks of the same size, a more even split between letters gives a block more weight.
 
 Random assignment gives us comparable groups within blocks. Every block in the main sample contains both letters, so the model can estimate their difference separately from the block intercepts. The classical Gauss–Markov efficiency result assumes equal error variances and uncorrelated errors. Block clustering lets us estimate the covariance with unequal variances or correlation within blocks.
 
@@ -39,26 +39,24 @@ Random assignment gives us comparable groups within blocks. Every block in the m
 | Unadjusted, all eligible households | 23,765 | +4.02 | +2.90 to +5.14 |
 
 - **Unequal variance and within-block dependence.** A binary outcome has conditional variance $p(1-p)$, which can vary with the probability of the outcome. The residual variance from a regression with only the letter indicator is 0.191 for Self and 0.209 for Neighbors. The block-clustered standard error is 0.78 pp. The classical standard error is 0.63 pp. The clustered $t$ statistic is 5.08 and the two-sided $p$ value is $3.79\times10^{-7}$.
-- **Pre-mailing balance.** Applying the same block model to the share who voted in August 2004 gives a difference of +0.61 pp, with a 95% CI from −0.77 to +1.99 pp. This is a check on one measured characteristic. Random assignment provides the basis for the causal comparison.
+- **Pre-mailing balance.** Applying the same block model to the share who voted in August 2004 gives a difference of +0.61 pp, with a 95% CI from $-0.77$ to +1.99 pp. This is a check on one measured characteristic. Random assignment provides the basis for the causal comparison.
 - **Randomization check.** The simulation tests the sharp null that assignment had no effect on any household in the main sample. It redraws the two letters within each block and preserves the observed counts for each letter. None of the 19,999 draws was as extreme as the observed estimate. The two-sided Monte Carlo $p$ value is 0.00005, the smallest value this simulation can report using the plus-one correction.
 
-The estimate measures the effect of **assigning the Neighbors letter instead of the Self letter** to these study households. It covers the letter as a whole, including its description of the follow-up mailing. If recipients affected turnout in nearby households, the estimate depends on the mix of letters in this experiment. The study covers one primary and voters with a prior voting record. The linear model estimates the average difference. It gives fitted values outside the 0-to-1 range for 4,585 households, which limits its use for forecasting turnout in a specific household. [Study design and sample](https://doi.org/10.1017/S000305540808009X)
+The estimate measures the effect of **assigning the Neighbors letter instead of the Self letter** to these study households. It covers the letter as a whole, including its description of the follow-up mailing. If recipients affected turnout in nearby households, the estimate depends on the mix of letters in this experiment. The study covers one primary and voters with a prior voting record. The linear model estimates the average difference. It gives fitted values outside the $[0, 1]$ range for 4,585 households, which limits its use for forecasting turnout in a specific household. [Study design and sample](https://doi.org/10.1017/S000305540808009X)
 
 [Model estimates](results/estimates.csv) · [Turnout by letter](results/turnout_by_letter.csv) · [Inference results](results/inference.json) · [Sensitivity figure](results/effect_estimates.png)
 
 ## Run the project
 
-Use Python 3.14. Open a terminal in the repository folder and run these commands.
+The whole analysis lives in [household_turnout.ipynb](household_turnout.ipynb). Install [uv](https://docs.astral.sh/uv/), open a terminal in the repository folder, and run all cells:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python scripts/analyze.py
-python -m unittest discover -s tests -v
+uv run --locked jupyter lab household_turnout.ipynb
 ```
 
-The analysis runs from the included `data/households.csv`. To rebuild that file from Yale, run `python scripts/build_dataset.py` before running the analysis. The builder stores the download in `data/raw/`. If you already have the Yale file, use `python scripts/build_dataset.py --source /path/to/social_pressure.tab`. The builder accepts the original `.dta` file too.
+To run it without opening JupyterLab, use `uv run --locked jupyter nbconvert --to notebook --execute --inplace household_turnout.ipynb`. The notebook reads the included `data/households.csv` and writes the files in `results/`.
+
+To rebuild the household CSV from Yale, delete `data/households.csv` and run all cells again. The build cell stores the download in `data/raw/`. To use a copy you already have, place it at `data/raw/social_pressure.tab`.
 
 ## Prepare for the defense
 

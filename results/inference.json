@@ -31,6 +31,6 @@
     "two_sided_p_value": 5e-05,
     "draws_as_extreme": 0,
     "draws": 19999,
-    "seed": 2006
+    "seed": 67
   }
 }
