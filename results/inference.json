@@ -2,12 +2,13 @@
   "primary": {
     "model": "Block fixed effects",
     "effect_pp": 3.9902919551717972,
-    "se_pp": 0.784827904309674,
-    "ci_low_pp": 2.451788082095129,
-    "ci_high_pp": 5.528795828248465,
-    "t": 5.084289094794118,
-    "df": 6911,
-    "p_value": 3.7870712707485737e-07,
+    "se_pp": 0.7870743649224703,
+    "ci_low_pp": 2.447509792808193,
+    "ci_high_pp": 5.533074117535401,
+    "statistic": 5.069777562333459,
+    "statistic_type": "t",
+    "df": 12900,
+    "p_value": 4.038016994820011e-07,
     "classical_se_pp": 0.6270979678109911,
     "households": 19813,
     "blocks": 6912,
@@ -16,21 +17,16 @@
   "prior_turnout_check": {
     "model": "August 2004 turnout",
     "effect_pp": 0.6085373688343392,
-    "se_pp": 0.7029794432454901,
-    "ci_low_pp": -0.7695183682100437,
-    "ci_high_pp": 1.986593105878722,
-    "t": 0.8656545716683632,
-    "df": 6911,
-    "p_value": 0.38670966823133096,
+    "se_pp": 0.7129164492837978,
+    "ci_low_pp": -0.7888843110332066,
+    "ci_high_pp": 2.005959048701885,
+    "statistic": 0.8535886210027573,
+    "statistic_type": "t",
+    "df": 12900,
+    "p_value": 0.39334881498447255,
     "classical_se_pp": 0.5674497217148005,
     "households": 19813,
     "blocks": 6912,
     "fitted_outside_unit_interval": 2467
-  },
-  "randomization_check": {
-    "two_sided_p_value": 5e-05,
-    "draws_as_extreme": 0,
-    "draws": 19999,
-    "seed": 67
   }
 }
