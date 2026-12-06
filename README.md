@@ -18,7 +18,7 @@ The outcome is 1 when both study voters in a household voted in the August 2006 
 | Two-voter households assigned Self or Neighbors | 23,765 |
 | Eligible households in blocks with both letters | 19,813 |
 
-The main regression compares households within the 6,912 blocks where the eligible sample contains both letters. Blocks with one eligible letter provide no within-block comparison. The unadjusted sensitivity model uses all 23,765 eligible households. The build reproduces the published individual turnout rates in all five original groups before it makes the household dataset. [Sample counts](data/sample_flow.json), [Source turnout rates](data/source_turnout.csv)
+The main regression compares households within the 6,912 blocks where the eligible sample contains both letters. Blocks with one eligible letter provide no within-block comparison. The unadjusted sensitivity model uses all 23,765 eligible households. [Sample counts](data/sample_flow.json)
 
 ## Model and inference
 
@@ -53,7 +53,3 @@ The estimate measures the effect of **assigning the Neighbors letter instead of 
 The whole analysis lives in [household_turnout.ipynb](household_turnout.ipynb). Install [uv](https://docs.astral.sh/uv/), open a terminal in the repository folder, and run all cells
 
 To rebuild the household CSV from Yale, delete `data/households.csv` and run all cells again. The build cell stores the download in `data/raw/`. To use a copy you already have, place it at `data/raw/social_pressure.tab`.
-
-## Prepare for the defense
-
-The [six-minute defense outline](docs/defense.md) includes speaking points, charts, and questions to practice.
