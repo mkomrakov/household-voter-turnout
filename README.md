@@ -50,6 +50,6 @@ The estimate measures the effect of **assigning the Neighbors letter instead of 
 
 ## Run the project
 
-The whole analysis lives in [household_turnout.ipynb](household_turnout.ipynb). Install [uv](https://docs.astral.sh/uv/), open a terminal in the repository folder, and run all cells
+The whole analysis lives in [household_turnout.ipynb](household_turnout.ipynb). Install [uv](https://docs.astral.sh/uv/), open a terminal in the repository folder, and run all cells.
 
 To rebuild the household CSV from Yale, delete `data/households.csv` and run all cells again. The build cell stores the download in `data/raw/`. To use a copy you already have, place it at `data/raw/social_pressure.tab`.

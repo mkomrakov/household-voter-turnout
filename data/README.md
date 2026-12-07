@@ -14,4 +14,10 @@ Each row in `households.csv` describes one Michigan household with two voters in
 
 `sample_flow.json` gives the number of observations at each step.
 
-The build cell in `household_turnout.ipynb` downloads the public replication file, checks that the records for both voters agree on household size, assignment, and block, and adds their turnout indicators. The source archive is CC0 1.0. Cite the authors and archive when using these data. [Yale Dataverse replication archive](https://doi.org/10.60600/YU/CGMWNW), [Individual-level source file](https://dataverse.yale.edu/file.xhtml?fileId=42238&version=2.0), [Published study](https://doi.org/10.1017/S000305540808009X)
+The build cell in `household_turnout.ipynb`:
+
+- downloads the public replication file;
+- checks that the records for both voters agree on household size, assignment, and block;
+- adds their turnout indicators.
+
+The source archive is CC0 1.0. Cite the authors and archive when using these data. [Yale Dataverse replication archive](https://doi.org/10.60600/YU/CGMWNW), [Individual-level source file](https://dataverse.yale.edu/file.xhtml?fileId=42238&version=2.0), [Published study](https://doi.org/10.1017/S000305540808009X)
